@@ -113,17 +113,16 @@ console.log(\`Artigo salvo: src/content/insights/\${slug}.md\`);`,
     {
       id: 'wrangler',
       path: 'wrangler.toml',
-      title: 'Configuração Cloudflare Pages',
+      title: 'Configuração Cloudflare Workers Assets',
       description:
-        'Arquivo de referência para deploy estático veloz no Cloudflare Pages diretamente conectado ao seu repositório GitHub.',
+        'Arquivo de referência para deploy estático veloz com npx wrangler deploy no Cloudflare Workers & Pages conectado ao seu repositório GitHub.',
       language: 'toml',
-      content: `name = "brasa-e-oficio"
-compatibility_date = "2026-01-01"
-pages_build_output_dir = "dist"
+      content: `name = "brasa-oficio"
+compatibility_date = "2026-12-01"
 
-[vars]
-PUBLIC_SITE_NAME = "Brasa & Oficio"
-PUBLIC_SITE_LOCALE = "pt-BR"`,
+[assets]
+directory = "./dist"
+not_found_handling = "single-page-application"`,
     },
     {
       id: 'content-config',
