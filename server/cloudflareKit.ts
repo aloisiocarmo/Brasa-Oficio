@@ -30,15 +30,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Clonar repositorio
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Configurar Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
-          node-version: 22
+          node-version: "24"
+          package-manager-cache: false
 
-      - name: Instalar dependencias
-        run: npm install --no-audit --no-fund
+      - name: Instalar SDK Gemini
+        run: npm install --no-save --no-package-lock --no-audit --no-fund --legacy-peer-deps "@google/genai@^2.4.0"
 
       - name: Gerar novo artigo em Markdown
         env:
