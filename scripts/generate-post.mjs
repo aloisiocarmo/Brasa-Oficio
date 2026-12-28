@@ -149,7 +149,7 @@ function toAstroMarkdown(article) {
 }
 
 async function main() {
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = (process.env.GEMINI_API_KEY || '').trim().replace(/^["']|["']$/g, '');
   if (!apiKey) {
     throw new Error('GEMINI_API_KEY ausente nas variaveis de ambiente.');
   }
@@ -254,8 +254,13 @@ async function main() {
 }
 
 main().catch((err) => {
+  const rawBody =
+    err && typeof err === 'object' && 'body' in err && typeof err.body === 'string'
+      ? err.body
+      : '';
   const rawMessage = err instanceof Error ? err.message : String(err);
-  const singleLine = rawMessage.replace(/\s+/g, ' ').slice(0, 400);
+  const detail = rawBody || rawMessage;
+  const singleLine = detail.replace(/\s+/g, ' ').slice(0, 400);
   console.error(`::error::Falha ao gerar artigo: ${singleLine}`);
   console.error(err);
   process.exit(1);
