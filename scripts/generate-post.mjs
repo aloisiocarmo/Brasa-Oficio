@@ -254,6 +254,9 @@ async function main() {
 }
 
 main().catch((err) => {
+  const rawMessage = err instanceof Error ? err.message : String(err);
+  const singleLine = rawMessage.replace(/\s+/g, ' ').slice(0, 400);
+  console.error(`::error::Falha ao gerar artigo: ${singleLine}`);
   console.error(err);
   process.exit(1);
 });

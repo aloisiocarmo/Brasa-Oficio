@@ -31,21 +31,35 @@ jobs:
           node-version: "24"
           package-manager-cache: false
 
-      - name: Instalar SDK Gemini
-        run: npm install --no-save --no-package-lock --no-audit --no-fund --legacy-peer-deps "@google/genai@^2.4.0"
+      - name: Instalar SDK Gemini (isolado)
+        run: |
+          rm -rf /tmp/brasa-genai
+          mkdir -p /tmp/brasa-genai
+          echo '{"type":"module"}' > /tmp/brasa-genai/package.json
+          npm --prefix /tmp/brasa-genai install --no-audit --no-fund "@google/genai@^2.4.0"
+          rm -rf node_modules
+          ln -s /tmp/brasa-genai/node_modules node_modules
 
       - name: Gerar novo artigo inedito
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           POST_CATEGORY: ${{ github.event.inputs.categoria || 'rotacao' }}
           POST_TOPIC: ${{ github.event.inputs.pauta || '' }}
-        run: node scripts/generate-post.mjs
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "::error::Secret GEMINI_API_KEY esta vazio ou nao foi encontrado no repositorio."
+            exit 1
+          fi
+          node scripts/generate-post.mjs
 
       - name: Salvar no repositorio e acionar Cloudflare
         run: |
           git config user.name "redacao-brasa-oficio"
           git config user.email "bot@brasa-oficio.local"
           git add src/data/autoArticles.json src/content/insights/
-          git diff --cached --quiet && echo "Nenhuma alteracao nova." && exit 0
+          if git diff --cached --quiet; then
+            echo "Nenhuma alteracao nova."
+            exit 0
+          fi
           git commit -m "chore(blog): publica artigo automatico diario"
-          git push
+          git push || { echo "::error::Falha no git push. Verifique permissoes de escrita do GITHUB_TOKEN ou protecao da branch main."; exit 1; }
