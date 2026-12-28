@@ -22,7 +22,7 @@ const DB_PATH = path.join(DATA_DIR, 'blog-store.json');
 const CATEGORY_ROTATION: ArticleCategory[] = ['cortes', 'receitas', 'dicas'];
 
 function getDefaultDatabase(): BlogDatabase {
-  const intervalHours = 24 as const;
+  const intervalHours = 12 as const;
   return {
     articles: SEED_ARTICLES,
     automation: {
@@ -47,31 +47,70 @@ function ensureDir(): void {
   }
 }
 
+const AUTO_ARTICLES_PATH = path.resolve(process.cwd(), 'src/data/autoArticles.json');
+
+function loadGitHubAutoArticles(): Article[] {
+  if (!fs.existsSync(AUTO_ARTICLES_PATH)) {
+    return [];
+  }
+  try {
+    const raw = fs.readFileSync(AUTO_ARTICLES_PATH, 'utf-8');
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as Article[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+function mergeUniqueArticles(primary: Article[], extra: Article[]): Article[] {
+  const seen = new Set(primary.map((a) => a.slug));
+  const merged = [...primary];
+  for (const item of extra) {
+    if (item && item.slug && !seen.has(item.slug)) {
+      seen.add(item.slug);
+      merged.push(item);
+    }
+  }
+  return merged;
+}
+
 export function loadStore(): BlogDatabase {
   if (memoryCache) {
     return memoryCache;
   }
   ensureDir();
+  const autoFromGitHub = loadGitHubAutoArticles();
   if (fs.existsSync(DB_PATH)) {
     try {
       const raw = fs.readFileSync(DB_PATH, 'utf-8');
       const parsed = JSON.parse(raw) as Partial<BlogDatabase>;
+      const baseArticles =
+        Array.isArray(parsed.articles) && parsed.articles.length > 0
+          ? parsed.articles
+          : SEED_ARTICLES;
+      const mergedArticles = mergeUniqueArticles(baseArticles, autoFromGitHub);
       memoryCache = {
-        articles: Array.isArray(parsed.articles) && parsed.articles.length > 0 ? parsed.articles : SEED_ARTICLES,
+        articles: mergedArticles,
         automation: {
           ...getDefaultDatabase().automation,
           ...(parsed.automation ?? {}),
         },
         logs: Array.isArray(parsed.logs) ? parsed.logs : [],
         subscribers: Array.isArray(parsed.subscribers) ? parsed.subscribers : [],
-        sequence: typeof parsed.sequence === 'number' ? parsed.sequence : SEED_ARTICLES.length,
+        sequence: Math.max(
+          typeof parsed.sequence === 'number' ? parsed.sequence : SEED_ARTICLES.length,
+          mergedArticles.length
+        ),
       };
       return memoryCache;
     } catch {
       // Fall back to fresh default if JSON was corrupted
     }
   }
-  memoryCache = getDefaultDatabase();
+  const fresh = getDefaultDatabase();
+  fresh.articles = mergeUniqueArticles(fresh.articles, autoFromGitHub);
+  fresh.sequence = Math.max(fresh.sequence, fresh.articles.length);
+  memoryCache = fresh;
   saveStore(memoryCache);
   return memoryCache;
 }

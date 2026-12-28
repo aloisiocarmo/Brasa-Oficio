@@ -21,12 +21,12 @@ export function ArticleImage({
   if (failed || !src) {
     return (
       <div
-        className={`relative flex flex-col items-center justify-center bg-gradient-to-br from-[#EBE6DC] via-[#E1DACB] to-[#D6CEBE] text-[#57534E] ${containerClassName}`}
+        className={`relative flex flex-col items-center justify-center bg-gradient-to-br from-[#1C1C1C] via-[#141414] to-[#0A0A0A] text-[#D6D3D1] ${containerClassName}`}
         role="img"
         aria-label={alt}
       >
-        <Flame className="h-7 w-7 stroke-[1.25] text-[#8A3B1B]/70" aria-hidden="true" />
-        <span className="mt-2 px-4 text-center font-display text-sm italic text-[#57534E]">
+        <Flame className="h-7 w-7 stroke-[1.25] text-[#F97316]" aria-hidden="true" />
+        <span className="mt-2 px-4 text-center font-display text-sm italic text-[#D6D3D1]">
           Caderno Brasa &amp; Ofício
         </span>
       </div>
@@ -34,7 +34,7 @@ export function ArticleImage({
   }
 
   return (
-    <div className={`overflow-hidden bg-[#EBE6DC] ${containerClassName}`}>
+    <div className={`overflow-hidden bg-[#141414] ${containerClassName}`}>
       <img
         src={src}
         alt={alt}

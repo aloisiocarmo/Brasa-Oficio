@@ -357,11 +357,11 @@
   ],
   "automation": {
     "enabled": true,
-    "intervalHours": 24,
+    "intervalHours": 12,
     "categoryMode": "rotacao",
     "nextCategory": "cortes",
     "lastRunAt": null,
-    "nextRunAt": "2026-12-29T19:17:09.016Z"
+    "nextRunAt": "2026-12-29T08:46:10.927Z"
   },
   "logs": [],
   "subscribers": [],

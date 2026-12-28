@@ -7,14 +7,14 @@ export function getCloudflareKitFiles(): CloudflareKitFile[] {
       path: '.github/workflows/auto-post.yml',
       title: 'GitHub Action de Postagem Automática',
       description:
-        'Executa diariamente em agendamento cron (ou manualmente via workflow_dispatch), gera um artigo inédito em Markdown dentro de src/content/insights/ e envia commit para o branch main — disparando o deploy automático no Cloudflare Pages.',
+        'Executa a cada 12 horas (09h e 21h BRT) ou manualmente via workflow_dispatch, gera um artigo inédito em Markdown dentro de src/content/insights/ e envia commit para o branch main — disparando o deploy automático na Cloudflare.',
       language: 'yaml',
       content: `name: Publicar artigo automatico de churrasco
 
 on:
   schedule:
-    # Todos os dias as 09:00 BRT (12:00 UTC)
-    - cron: "0 12 * * *"
+    # A cada 12 horas: 09:00 e 21:00 BRT (12:00 e 00:00 UTC)
+    - cron: "0 0,12 * * *"
   workflow_dispatch:
     inputs:
       categoria:

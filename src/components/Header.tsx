@@ -25,20 +25,20 @@ export function Header({ activeView, onNavigate }: HeaderProps) {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#D6CEBE] bg-[#F7F4EE]/95 backdrop-blur-sm">
+    <header className="sticky top-0 z-40 border-b border-[#2A2A2A] bg-[#0A0A0A]/95 backdrop-blur-sm">
       <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-8 px-6">
         {/* Zone 1: Single text element wordmark */}
         <button
           type="button"
           onClick={() => handleSelect('home')}
-          className="cursor-pointer whitespace-nowrap shrink-0 font-display text-xl font-semibold tracking-tight text-[#1C1917] transition-opacity hover:opacity-75"
+          className="cursor-pointer whitespace-nowrap shrink-0 font-display text-xl font-semibold tracking-tight text-white transition-colors hover:text-[#FB923C]"
         >
           Brasa &amp; Ofício
         </button>
 
         {/* Zone 2: 5 concise single-line text nav links */}
         <nav
-          className="hidden md:flex items-center gap-7 text-sm font-medium text-[#57534E]"
+          className="hidden md:flex items-center gap-7 text-sm font-medium text-[#D6D3D1]"
           aria-label="Navegação principal"
         >
           {NAV_ITEMS.map((item) => {
@@ -50,7 +50,7 @@ export function Header({ activeView, onNavigate }: HeaderProps) {
                 data-active={isActive ? 'true' : 'false'}
                 onClick={() => handleSelect(item.id)}
                 className={`nav-link-underline cursor-pointer whitespace-nowrap shrink-0 transition-colors ${
-                  isActive ? 'text-[#1C1917]' : 'hover:text-[#1C1917]'
+                  isActive ? 'text-[#FB923C]' : 'hover:text-white'
                 }`}
               >
                 {item.label}
@@ -64,7 +64,7 @@ export function Header({ activeView, onNavigate }: HeaderProps) {
           <button
             type="button"
             onClick={() => handleSelect('redacao')}
-            className="hidden sm:inline-flex cursor-pointer items-center justify-center whitespace-nowrap shrink-0 rounded-sm bg-[#1C1917] px-4 py-2 text-xs font-medium tracking-wide text-[#F7F4EE] transition-colors hover:bg-[#8A3B1B]"
+            className="hidden sm:inline-flex cursor-pointer items-center justify-center whitespace-nowrap shrink-0 rounded-sm bg-[#C2410C] px-4 py-2 text-xs font-medium tracking-wide text-white transition-colors hover:bg-[#EA580C]"
           >
             Gerar Artigo
           </button>
@@ -72,7 +72,7 @@ export function Header({ activeView, onNavigate }: HeaderProps) {
           <button
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
-            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center text-[#1C1917] md:hidden"
+            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center text-white md:hidden"
             aria-label={mobileOpen ? 'Fechar menu' : 'Abrir menu'}
             aria-expanded={mobileOpen}
           >
@@ -83,12 +83,12 @@ export function Header({ activeView, onNavigate }: HeaderProps) {
 
       {/* Mobile navigation drawer */}
       {mobileOpen && (
-        <div className="border-t border-[#D6CEBE] bg-[#FBF9F5] px-6 py-4 md:hidden">
-          <nav className="flex flex-col divide-y divide-[#EBE6DC]" aria-label="Menu móvel">
+        <div className="border-t border-[#2A2A2A] bg-[#141414] px-6 py-4 md:hidden">
+          <nav className="flex flex-col divide-y divide-[#262626]" aria-label="Menu móvel">
             <button
               type="button"
               onClick={() => handleSelect('home')}
-              className="py-3 text-left text-sm font-medium text-[#1C1917]"
+              className="py-3 text-left text-sm font-medium text-white"
             >
               Início
             </button>
@@ -98,7 +98,7 @@ export function Header({ activeView, onNavigate }: HeaderProps) {
                 type="button"
                 onClick={() => handleSelect(item.id)}
                 className={`py-3 text-left text-sm font-medium ${
-                  activeView === item.id ? 'text-[#8A3B1B]' : 'text-[#57534E]'
+                  activeView === item.id ? 'text-[#FB923C]' : 'text-[#D6D3D1]'
                 }`}
               >
                 {item.label}

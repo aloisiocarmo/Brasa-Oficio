@@ -5,7 +5,7 @@ interface SignatureMarkProps {
 
 export function SignatureMark({
   className = 'h-12 w-48',
-  strokeColor = '#1C1917',
+  strokeColor = '#FFFFFF',
 }: SignatureMarkProps) {
   return (
     <svg

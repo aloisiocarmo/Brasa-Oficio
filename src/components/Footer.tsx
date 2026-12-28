@@ -36,16 +36,16 @@ export function Footer({ onNavigate }: FooterProps) {
   };
 
   return (
-    <footer className="bg-[#141210] text-[#F7F4EE]">
+    <footer className="border-t border-[#2A2A2A] bg-[#050505] text-white">
       <div className="mx-auto max-w-[1200px] px-6 py-20">
-        <div className="grid grid-cols-1 gap-12 border-b border-white/15 pb-16 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-12 border-b border-[#262626] pb-16 lg:grid-cols-12">
           {/* Newsletter Lead */}
           <div className="lg:col-span-6">
-            <p className="text-xs font-medium tracking-wider text-[#A8A29E]">
-              Edição Dominical
+            <p className="text-xs font-medium tracking-wider text-[#FB923C]">
+              Edição Automática · A cada 12 horas
             </p>
-            <h2 className="mt-3 max-w-md font-display text-3xl font-medium tracking-tight text-[#F7F4EE] sm:text-4xl">
-              Receba um corte, uma receita e uma nota de fogo toda semana.
+            <h2 className="mt-3 max-w-md font-display text-3xl font-medium tracking-tight text-white sm:text-4xl">
+              Receba cortes, receitas e notas de fogo diretamente no seu e-mail.
             </h2>
             <form
               onSubmit={handleSubscribe}
@@ -61,12 +61,12 @@ export function Footer({ onNavigate }: FooterProps) {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="voce@exemplo.com.br"
-                className="flex-1 rounded-sm border border-white/20 bg-white/5 px-4 py-3 text-sm text-[#F7F4EE] placeholder:text-[#A8A29E] focus:border-[#F7F4EE] focus:outline-none"
+                className="flex-1 rounded-sm border border-[#383838] bg-[#141414] px-4 py-3 text-sm text-white placeholder:text-[#A8A29E] focus:border-[#F97316] focus:outline-none"
               />
               <button
                 type="submit"
                 disabled={submitting}
-                className="cursor-pointer whitespace-nowrap shrink-0 rounded-sm bg-[#8A3B1B] px-5 py-3 text-sm font-medium text-[#F7F4EE] transition-colors hover:bg-[#A14520] disabled:opacity-60"
+                className="cursor-pointer whitespace-nowrap shrink-0 rounded-sm bg-[#C2410C] px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-[#EA580C] disabled:opacity-60"
               >
                 {submitting ? 'Enviando…' : 'Inscrever-se'}
               </button>
@@ -77,7 +77,7 @@ export function Footer({ onNavigate }: FooterProps) {
               </p>
             )}
             {error && (
-              <p className="mt-3 text-xs text-[#E9A082]" role="alert">
+              <p className="mt-3 text-xs text-[#FB923C]" role="alert">
                 {error}
               </p>
             )}
@@ -86,15 +86,15 @@ export function Footer({ onNavigate }: FooterProps) {
           {/* Site Navigation */}
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-6 lg:justify-self-end">
             <div>
-              <p className="text-xs font-medium tracking-wider text-[#A8A29E]">
+              <p className="text-xs font-medium tracking-wider text-[#FB923C]">
                 Editorias
               </p>
-              <ul className="mt-4 space-y-2.5 text-sm text-[#E7E5E4]">
+              <ul className="mt-4 space-y-2.5 text-sm text-[#D6D3D1]">
                 <li>
                   <button
                     type="button"
                     onClick={() => onNavigate('cortes')}
-                    className="cursor-pointer hover:text-white"
+                    className="cursor-pointer transition-colors hover:text-white"
                   >
                     Cortes de Carne
                   </button>
@@ -103,7 +103,7 @@ export function Footer({ onNavigate }: FooterProps) {
                   <button
                     type="button"
                     onClick={() => onNavigate('receitas')}
-                    className="cursor-pointer hover:text-white"
+                    className="cursor-pointer transition-colors hover:text-white"
                   >
                     Receitas de Brasa
                   </button>
@@ -112,7 +112,7 @@ export function Footer({ onNavigate }: FooterProps) {
                   <button
                     type="button"
                     onClick={() => onNavigate('dicas')}
-                    className="cursor-pointer hover:text-white"
+                    className="cursor-pointer transition-colors hover:text-white"
                   >
                     Dicas &amp; Técnicas
                   </button>
@@ -121,15 +121,15 @@ export function Footer({ onNavigate }: FooterProps) {
             </div>
 
             <div>
-              <p className="text-xs font-medium tracking-wider text-[#A8A29E]">
+              <p className="text-xs font-medium tracking-wider text-[#FB923C]">
                 Publicação
               </p>
-              <ul className="mt-4 space-y-2.5 text-sm text-[#E7E5E4]">
+              <ul className="mt-4 space-y-2.5 text-sm text-[#D6D3D1]">
                 <li>
                   <button
                     type="button"
                     onClick={() => onNavigate('redacao')}
-                    className="cursor-pointer hover:text-white"
+                    className="cursor-pointer transition-colors hover:text-white"
                   >
                     Redação Automática
                   </button>
@@ -138,7 +138,7 @@ export function Footer({ onNavigate }: FooterProps) {
                   <button
                     type="button"
                     onClick={() => onNavigate('cloudflare')}
-                    className="cursor-pointer hover:text-white"
+                    className="cursor-pointer transition-colors hover:text-white"
                   >
                     GitHub &amp; Cloudflare
                   </button>
@@ -147,11 +147,11 @@ export function Footer({ onNavigate }: FooterProps) {
             </div>
 
             <div className="col-span-2 sm:col-span-1">
-              <p className="text-xs font-medium tracking-wider text-[#A8A29E]">
+              <p className="text-xs font-medium tracking-wider text-[#FB923C]">
                 Referência
               </p>
               <p className="mt-4 text-xs leading-relaxed text-[#A8A29E]">
-                Linguagem visual inspirada na sobriedade tipográfica e nas pastas de arquivo do tema Fidus Astro.
+                Estrutura editorial e pastas temáticas inspiradas no tema Fidus Astro, com paleta em brasa, laranja e preto.
               </p>
             </div>
           </div>
@@ -159,7 +159,7 @@ export function Footer({ onNavigate }: FooterProps) {
 
         <div className="mt-8 flex flex-col gap-3 text-xs text-[#A8A29E] sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Brasa &amp; Ofício. Caderno editorial de churrasco brasileiro.</p>
-          <p>Arquitetura pronta para Cloudflare Pages via GitHub.</p>
+          <p>Postagens automáticas a cada 12 horas via GitHub Actions e Cloudflare.</p>
         </div>
       </div>
     </footer>

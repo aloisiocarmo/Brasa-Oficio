@@ -2,8 +2,8 @@ name: Publicar artigo automatico de churrasco
 
 on:
   schedule:
-    # Todos os dias as 09:00 BRT (12:00 UTC)
-    - cron: "0 12 * * *"
+    # A cada 12 horas: 09:00 e 21:00 BRT (12:00 e 00:00 UTC)
+    - cron: "0 0,12 * * *"
   workflow_dispatch:
     inputs:
       categoria:

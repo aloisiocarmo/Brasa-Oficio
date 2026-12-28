@@ -122,24 +122,24 @@ export function AutomationStudio({
   return (
     <section className="mx-auto max-w-[1200px] px-6 py-14 sm:py-16">
       {/* Page Title */}
-      <header className="border-b border-[#D6CEBE] pb-10">
-        <p className="text-xs font-medium tracking-wider text-[#6B645C]">
-          Automação Editorial · Publicação Contínua
+      <header className="border-b border-[#2E2E2E] pb-10">
+        <p className="text-xs font-medium tracking-wider text-[#FB923C]">
+          Automação Editorial · Publicação a cada 12 horas
         </p>
         <div className="mt-3 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <h1 className="font-display text-3xl font-medium tracking-tight text-[#1C1917] sm:text-5xl">
+            <h1 className="font-display text-3xl font-medium tracking-tight text-white sm:text-5xl">
               Redação Automática
             </h1>
-            <p className="mt-4 text-base leading-relaxed text-[#57534E]">
-              Gere novos ensaios de cortes, receitas e técnicas sob demanda ou ative o ciclo programado para manter o caderno sempre atualizado — com exportação pronta para o repositório GitHub e Cloudflare Pages.
+            <p className="mt-4 text-base leading-relaxed text-[#D6D3D1]">
+              Gere novos ensaios de cortes, receitas e técnicas sob demanda ou acompanhe o ciclo programado de 12 em 12 horas — com exportação pronta para GitHub Actions e Cloudflare.
             </p>
           </div>
           <button
             type="button"
             onClick={handleExportBundle}
             disabled={exportingAll}
-            className="inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-sm border border-[#D6CEBE] bg-[#FBF9F5] px-4 py-2.5 text-xs font-medium text-[#1C1917] transition-colors hover:border-[#1C1917]"
+            className="inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-sm border border-[#383838] bg-[#141414] px-4 py-2.5 text-xs font-medium text-white transition-colors hover:border-[#F97316]"
           >
             <Download className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{exportingAll ? 'Exportando…' : 'Exportar Acervo (.json)'}</span>
@@ -147,30 +147,30 @@ export function AutomationStudio({
         </div>
 
         {/* Clean Hairline Summary Strip */}
-        <dl className="mt-10 grid grid-cols-2 gap-6 border-t border-[#EBE6DC] pt-6 sm:grid-cols-4">
+        <dl className="mt-10 grid grid-cols-2 gap-6 border-t border-[#262626] pt-6 sm:grid-cols-4">
           <div>
-            <dt className="text-xs text-[#6B645C]">Artigos publicados</dt>
-            <dd className="mt-1 font-display text-2xl font-medium tabular-nums text-[#1C1917]">
+            <dt className="text-xs text-[#A8A29E]">Artigos publicados</dt>
+            <dd className="mt-1 font-display text-2xl font-medium tabular-nums text-white">
               {articles.length}
             </dd>
           </div>
           <div>
-            <dt className="text-xs text-[#6B645C]">Postagens automáticas</dt>
-            <dd className="mt-1 font-display text-2xl font-medium tabular-nums text-[#1C1917]">
+            <dt className="text-xs text-[#A8A29E]">Postagens automáticas</dt>
+            <dd className="mt-1 font-display text-2xl font-medium tabular-nums text-[#FB923C]">
               {autoArticles.length}
             </dd>
           </div>
           <div>
-            <dt className="text-xs text-[#6B645C]">Ciclo agendado</dt>
-            <dd className="mt-1 text-sm font-medium text-[#1C1917]">
+            <dt className="text-xs text-[#A8A29E]">Ciclo agendado</dt>
+            <dd className="mt-1 text-sm font-medium text-white">
               {automation.config.enabled
                 ? `Ativo (a cada ${automation.config.intervalHours} h)`
                 : 'Pausado'}
             </dd>
           </div>
           <div>
-            <dt className="text-xs text-[#6B645C]">Próxima publicação</dt>
-            <dd className="mt-1 font-mono text-xs tabular-nums text-[#1C1917]">
+            <dt className="text-xs text-[#A8A29E]">Próxima publicação</dt>
+            <dd className="mt-1 font-mono text-xs tabular-nums text-white">
               {automation.config.enabled
                 ? formatDateTimePtBr(automation.config.nextRunAt)
                 : 'Aguardando ativação'}
@@ -183,7 +183,7 @@ export function AutomationStudio({
       {errorMsg && (
         <div
           role="alert"
-          className="mt-8 border border-[#8A3B1B]/40 bg-[#8A3B1B]/5 px-5 py-3.5 text-sm text-[#6D2E14]"
+          className="mt-8 border border-[#F97316]/50 bg-[#C2410C]/15 px-5 py-3.5 text-sm text-white"
         >
           {errorMsg}
         </div>
@@ -191,7 +191,7 @@ export function AutomationStudio({
       {successMsg && (
         <div
           role="status"
-          className="mt-8 border border-[#D6CEBE] bg-[#FBF9F5] px-5 py-3.5 text-sm text-[#1C1917]"
+          className="mt-8 border border-[#2E2E2E] bg-[#141414] px-5 py-3.5 text-sm text-white"
         >
           {successMsg}
         </div>
@@ -200,23 +200,23 @@ export function AutomationStudio({
       {/* Main 2-column Editorial Workspace */}
       <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-12">
         {/* Manual Instant Generation Form */}
-        <div className="border border-[#D6CEBE] bg-[#FBF9F5] p-6 sm:p-8 lg:col-span-7">
-          <p className="text-xs font-medium tracking-wider text-[#6B645C]">
+        <div className="border border-[#2E2E2E] bg-[#141414] p-6 sm:p-8 lg:col-span-7">
+          <p className="text-xs font-medium tracking-wider text-[#FB923C]">
             Publicação Imediata
           </p>
-          <h2 className="mt-2 font-display text-2xl font-medium text-[#1C1917]">
+          <h2 className="mt-2 font-display text-2xl font-medium text-white">
             Redigir e publicar um novo artigo agora
           </h2>
-          <p className="mt-2 text-sm leading-relaxed text-[#57534E]">
+          <p className="mt-2 text-sm leading-relaxed text-[#D6D3D1]">
             Escolha a editoria desejada e, se quiser, indique uma pauta específica. Sem pauta informada, a redação escolhe um tema inédito automaticamente.
           </p>
 
           <form onSubmit={handleGenerate} className="mt-6 space-y-6">
             <div>
-              <label className="block text-xs font-medium text-[#1C1917]">
+              <label className="block text-xs font-medium text-white">
                 Editoria do artigo
               </label>
-              <div className="mt-2 inline-flex flex-wrap gap-1 rounded-sm bg-[#EBE6DC] p-1">
+              <div className="mt-2 inline-flex flex-wrap gap-1 rounded-sm bg-[#1C1C1C] p-1">
                 {(['cortes', 'receitas', 'dicas'] as ArticleCategory[]).map((cat) => (
                   <button
                     key={cat}
@@ -224,8 +224,8 @@ export function AutomationStudio({
                     onClick={() => setCategory(cat)}
                     className={`cursor-pointer whitespace-nowrap shrink-0 rounded-sm px-4 py-2 text-xs font-medium transition-colors ${
                       category === cat
-                        ? 'bg-[#FBF9F5] text-[#1C1917] shadow-xs'
-                        : 'text-[#57534E] hover:text-[#1C1917]'
+                        ? 'bg-[#C2410C] text-white'
+                        : 'text-[#D6D3D1] hover:text-white'
                     }`}
                   >
                     {CATEGORY_LABELS[cat]}
@@ -237,7 +237,7 @@ export function AutomationStudio({
             <div>
               <label
                 htmlFor="article-topic"
-                className="block text-xs font-medium text-[#1C1917]"
+                className="block text-xs font-medium text-white"
               >
                 Pauta específica (opcional)
               </label>
@@ -248,7 +248,7 @@ export function AutomationStudio({
                 value={topic}
                 onChange={(e) => setTopic(e.target.value)}
                 placeholder="Ex.: Cupim casqueirado na manteiga de garrafa e flor de sal"
-                className="mt-2 w-full rounded-sm border border-[#D6CEBE] bg-[#F7F4EE] px-4 py-3 text-sm text-[#1C1917] placeholder:text-[#8C847A] focus:border-[#1C1917] focus:outline-none"
+                className="mt-2 w-full rounded-sm border border-[#383838] bg-[#0A0A0A] px-4 py-3 text-sm text-white placeholder:text-[#A8A29E] focus:border-[#F97316] focus:outline-none"
               />
             </div>
 
@@ -256,7 +256,7 @@ export function AutomationStudio({
               <button
                 type="submit"
                 disabled={generating}
-                className="inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-sm bg-[#8A3B1B] px-5 py-3 text-sm font-medium text-[#F7F4EE] transition-colors hover:bg-[#6D2E14] disabled:cursor-not-allowed disabled:opacity-65"
+                className="inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-sm bg-[#C2410C] px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-[#EA580C] disabled:cursor-not-allowed disabled:opacity-65"
               >
                 {generating && (
                   <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -267,7 +267,7 @@ export function AutomationStudio({
               <button
                 type="button"
                 onClick={onOpenCloudflare}
-                className="inline-flex cursor-pointer items-center gap-1.5 text-sm font-medium text-[#57534E] transition-colors hover:text-[#1C1917]"
+                className="inline-flex cursor-pointer items-center gap-1.5 text-sm font-medium text-[#FB923C] transition-colors hover:text-white"
               >
                 <span>Ver rotina GitHub + Cloudflare</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -277,24 +277,24 @@ export function AutomationStudio({
         </div>
 
         {/* Scheduler Configuration */}
-        <div className="border border-[#D6CEBE] bg-[#EBE6DC]/55 p-6 sm:p-8 lg:col-span-5">
-          <p className="text-xs font-medium tracking-wider text-[#6B645C]">
+        <div className="border border-[#2E2E2E] bg-[#1C1C1C]/65 p-6 sm:p-8 lg:col-span-5">
+          <p className="text-xs font-medium tracking-wider text-[#FB923C]">
             Agendador do Servidor
           </p>
-          <h2 className="mt-2 font-display text-2xl font-medium text-[#1C1917]">
+          <h2 className="mt-2 font-display text-2xl font-medium text-white">
             Postagem automática
           </h2>
-          <p className="mt-2 text-sm leading-relaxed text-[#57534E]">
-            Quando ativo, o servidor verifica o relógio e publica um artigo inédito alternando entre cortes, receitas e dicas.
+          <p className="mt-2 text-sm leading-relaxed text-[#D6D3D1]">
+            Configurado para alternar entre cortes, receitas e dicas a cada 12 horas (09h e 21h BRT no GitHub Actions).
           </p>
 
           <div className="mt-6 space-y-6">
-            <div className="flex items-center justify-between border-y border-[#D6CEBE] py-4">
+            <div className="flex items-center justify-between border-y border-[#2E2E2E] py-4">
               <div>
-                <p className="text-sm font-medium text-[#1C1917]">
+                <p className="text-sm font-medium text-white">
                   Rotina automática
                 </p>
-                <p className="text-xs text-[#6B645C]">
+                <p className="text-xs text-[#A8A29E]">
                   {automation.config.enabled ? 'Publicação periódica ativada' : 'Atualmente pausada'}
                 </p>
               </div>
@@ -308,8 +308,8 @@ export function AutomationStudio({
                 }
                 className={`cursor-pointer whitespace-nowrap shrink-0 rounded-sm border px-4 py-2 text-xs font-medium transition-colors ${
                   automation.config.enabled
-                    ? 'border-[#8A3B1B] bg-[#8A3B1B] text-[#F7F4EE] hover:bg-[#6D2E14]'
-                    : 'border-[#1C1917] bg-transparent text-[#1C1917] hover:bg-[#1C1917] hover:text-[#F7F4EE]'
+                    ? 'border-[#C2410C] bg-[#C2410C] text-white hover:bg-[#EA580C]'
+                    : 'border-[#525252] bg-transparent text-white hover:border-[#F97316]'
                 }`}
               >
                 {automation.config.enabled ? 'Ativada' : 'Ativar'}
@@ -317,7 +317,7 @@ export function AutomationStudio({
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#1C1917]">
+              <label className="block text-xs font-medium text-white">
                 Intervalo entre artigos
               </label>
               <div className="mt-2 grid grid-cols-4 gap-1.5">
@@ -329,8 +329,8 @@ export function AutomationStudio({
                     onClick={() => handleUpdateConfig({ intervalHours: hours })}
                     className={`cursor-pointer rounded-sm border py-2 font-mono text-xs tabular-nums transition-colors ${
                       automation.config.intervalHours === hours
-                        ? 'border-[#1C1917] bg-[#1C1917] text-[#F7F4EE]'
-                        : 'border-[#D6CEBE] bg-[#FBF9F5] text-[#57534E] hover:border-[#1C1917]'
+                        ? 'border-[#C2410C] bg-[#C2410C] text-white'
+                        : 'border-[#383838] bg-[#141414] text-[#D6D3D1] hover:border-[#F97316]'
                     }`}
                   >
                     {hours}h
@@ -342,7 +342,7 @@ export function AutomationStudio({
             <div>
               <label
                 htmlFor="category-mode"
-                className="block text-xs font-medium text-[#1C1917]"
+                className="block text-xs font-medium text-white"
               >
                 Seleção de editoria
               </label>
@@ -355,7 +355,7 @@ export function AutomationStudio({
                     categoryMode: e.target.value as 'rotacao' | ArticleCategory,
                   })
                 }
-                className="mt-2 w-full rounded-sm border border-[#D6CEBE] bg-[#FBF9F5] px-3 py-2.5 text-sm text-[#1C1917] focus:border-[#1C1917] focus:outline-none"
+                className="mt-2 w-full rounded-sm border border-[#383838] bg-[#141414] px-3 py-2.5 text-sm text-white focus:border-[#F97316] focus:outline-none"
               >
                 <option value="rotacao">
                   Rotação automática (Cortes → Receitas → Dicas)
@@ -364,8 +364,8 @@ export function AutomationStudio({
                 <option value="receitas">Somente Receitas de Brasa</option>
                 <option value="dicas">Somente Dicas &amp; Técnicas</option>
               </select>
-              <p className="mt-2 text-xs text-[#6B645C]">
-                Próxima pauta na fila: {CATEGORY_LABELS[automation.config.nextCategory]}
+              <p className="mt-2 text-xs text-[#A8A29E]">
+                Próxima pauta na fila: <span className="text-[#FB923C]">{CATEGORY_LABELS[automation.config.nextCategory]}</span>
               </p>
             </div>
           </div>
@@ -373,23 +373,23 @@ export function AutomationStudio({
       </div>
 
       {/* Publication History Log */}
-      <div className="mt-14 border-t border-[#D6CEBE] pt-10">
-        <h2 className="font-display text-2xl font-medium text-[#1C1917]">
+      <div className="mt-14 border-t border-[#2E2E2E] pt-10">
+        <h2 className="font-display text-2xl font-medium text-white">
           Registro de execuções
         </h2>
-        <p className="mt-1 text-sm text-[#57534E]">
+        <p className="mt-1 text-sm text-[#D6D3D1]">
           Histórico real de artigos produzidos de forma manual ou pelo agendador automático.
         </p>
 
         {automation.logs.length === 0 ? (
-          <div className="mt-6 border border-[#EBE6DC] bg-[#FBF9F5] px-6 py-10 text-center text-sm text-[#6B645C]">
-            Nenhuma publicação automática registrada ainda. Clique em “Publicar artigo agora” acima para redigir o primeiro ensaio.
+          <div className="mt-6 border border-[#262626] bg-[#141414] px-6 py-10 text-center text-sm text-[#A8A29E]">
+            Nenhuma publicação registrada nesta sessão ainda. Clique em “Publicar artigo agora” acima para redigir um novo ensaio.
           </div>
         ) : (
-          <div className="mt-6 overflow-x-auto border-y border-[#D6CEBE]">
+          <div className="mt-6 overflow-x-auto border-y border-[#2E2E2E]">
             <table className="w-full min-w-[640px] border-collapse text-left text-sm">
               <thead>
-                <tr className="border-b border-[#D6CEBE] text-xs font-medium text-[#6B645C]">
+                <tr className="border-b border-[#2E2E2E] text-xs font-medium text-[#A8A29E]">
                   <th className="py-3 pr-4">Data / Hora</th>
                   <th className="py-3 pr-4">Origem</th>
                   <th className="py-3 pr-4">Editoria</th>
@@ -397,24 +397,24 @@ export function AutomationStudio({
                   <th className="py-3">Artigo / Detalhe</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#EBE6DC]">
+              <tbody className="divide-y divide-[#262626]">
                 {automation.logs.map((entry) => (
                   <tr key={entry.id} className="align-top">
-                    <td className="py-3.5 pr-4 font-mono text-xs tabular-nums text-[#57534E] whitespace-nowrap">
+                    <td className="py-3.5 pr-4 font-mono text-xs tabular-nums text-[#D6D3D1] whitespace-nowrap">
                       {formatDateTimePtBr(entry.timestamp)}
                     </td>
-                    <td className="py-3.5 pr-4 text-xs capitalize text-[#57534E]">
+                    <td className="py-3.5 pr-4 text-xs capitalize text-[#D6D3D1]">
                       {entry.trigger}
                     </td>
-                    <td className="py-3.5 pr-4 text-xs text-[#1C1917]">
+                    <td className="py-3.5 pr-4 text-xs text-white">
                       {CATEGORY_LABELS[entry.category]}
                     </td>
                     <td className="py-3.5 pr-4 text-xs font-medium">
                       <span
                         className={
                           entry.status === 'sucesso'
-                            ? 'text-[#1C1917]'
-                            : 'text-[#8A3B1B]'
+                            ? 'text-white'
+                            : 'text-[#FB923C]'
                         }
                       >
                         {entry.status === 'sucesso' ? 'Publicado' : 'Falha'}
@@ -425,12 +425,12 @@ export function AutomationStudio({
                         <button
                           type="button"
                           onClick={() => onOpenArticle(entry.articleSlug!)}
-                          className="cursor-pointer text-left font-medium text-[#1C1917] underline-offset-4 hover:text-[#8A3B1B] hover:underline"
+                          className="cursor-pointer text-left font-medium text-white underline-offset-4 hover:text-[#FB923C] hover:underline"
                         >
                           {entry.articleTitle}
                         </button>
                       ) : (
-                        <span className="text-xs text-[#6B645C]">
+                        <span className="text-xs text-[#A8A29E]">
                           {entry.message}
                         </span>
                       )}
