@@ -1,0 +1,51 @@
+name: Publicar artigo automatico de churrasco
+
+on:
+  schedule:
+    # Todos os dias as 09:00 BRT (12:00 UTC)
+    - cron: "0 12 * * *"
+  workflow_dispatch:
+    inputs:
+      categoria:
+        description: "Editoria (rotacao, cortes, receitas ou dicas)"
+        required: false
+        default: "rotacao"
+      pauta:
+        description: "Pauta especifica (opcional)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  gerar-e-publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clonar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: "npm"
+
+      - name: Instalar dependencias
+        run: npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+
+      - name: Gerar novo artigo inedito
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          POST_CATEGORY: ${{ github.event.inputs.categoria || 'rotacao' }}
+          POST_TOPIC: ${{ github.event.inputs.pauta || '' }}
+        run: node scripts/generate-post.mjs
+
+      - name: Salvar no repositorio e acionar Cloudflare Pages
+        run: |
+          git config user.name "redacao-brasa-oficio"
+          git config user.email "bot@brasa-oficio.local"
+          git add src/data/autoArticles.json src/content/insights/
+          git diff --cached --quiet && echo "Nenhuma alteracao nova." && exit 0
+          git commit -m "chore(blog): publica artigo automatico diario"
+          git push

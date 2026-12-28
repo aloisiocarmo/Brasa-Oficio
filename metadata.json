@@ -1,0 +1,6 @@
+{
+  "name": "Brasa & Ofício — Caderno Editorial de Churrasco",
+  "description": "Blog editorial sobre churrasco brasileiro com guia de cortes, receitas de brasa, dicas técnicas, postagens automáticas e kit de publicação para GitHub e Cloudflare Pages no estilo Fidus.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
