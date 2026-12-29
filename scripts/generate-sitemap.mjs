@@ -53,6 +53,7 @@ export function generateSitemap() {
     { loc: '/contato', changefreq: 'monthly', priority: '0.6', lastmod: today },
     { loc: '/privacidade', changefreq: 'yearly', priority: '0.4', lastmod: today },
     { loc: '/termos', changefreq: 'yearly', priority: '0.4', lastmod: today },
+    { loc: '/oferta', changefreq: 'weekly', priority: '0.8', lastmod: today },
   ];
 
   const seen = new Set();

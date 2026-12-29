@@ -172,6 +172,18 @@ export function Footer({ onNavigate }: FooterProps) {
                     Dicas &amp; Técnicas
                   </a>
                 </li>
+                <li>
+                  <a
+                    href="/oferta"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('oferta');
+                    }}
+                    className="font-medium text-[#FB923C] transition-colors hover:text-[#FDBA74]"
+                  >
+                    Guia R$ 9,90
+                  </a>
+                </li>
               </ul>
             </div>
 

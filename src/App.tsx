@@ -27,6 +27,7 @@ import {
   PrivacyPolicyPage,
   TermsPage,
 } from './components/InstitutionalPages.tsx';
+import { SalesPage } from './components/SalesPage.tsx';
 import { SEED_ARTICLES } from './data/seedArticles.ts';
 import autoArticlesJson from './data/autoArticles.json';
 
@@ -40,6 +41,7 @@ function parseLocationRoute(): { view: AppView; slug: string | null } {
   if (rawPath === '/contato') return { view: 'contato', slug: null };
   if (rawPath === '/privacidade') return { view: 'privacidade', slug: null };
   if (rawPath === '/termos') return { view: 'termos', slug: null };
+  if (rawPath === '/oferta') return { view: 'oferta', slug: null };
   if (rawPath.startsWith('/artigo/')) {
     const slug = decodeURIComponent(rawPath.slice('/artigo/'.length));
     if (slug) return { view: 'article', slug };
@@ -132,6 +134,7 @@ export default function App() {
       contato: 'Contato — Brasa & Ofício',
       privacidade: 'Política de Privacidade — Brasa & Ofício',
       termos: 'Termos de Uso — Brasa & Ofício',
+      oferta: 'Guia de Churrasco — R$ 9,90 | Brasa & Ofício',
       redacao: 'Redação — Brasa & Ofício',
       cloudflare: 'Publicação — Brasa & Ofício',
       article: 'Brasa & Ofício',
@@ -481,6 +484,8 @@ export default function App() {
         )}
 
         {view === 'termos' && <TermsPage onBack={() => handleNavigate('home')} />}
+
+        {view === 'oferta' && <SalesPage onBack={() => handleNavigate('home')} />}
 
         {view === 'article' && activeArticle && (
           <ArticleReader

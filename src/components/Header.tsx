@@ -10,6 +10,7 @@ export type AppView =
   | 'contato'
   | 'privacidade'
   | 'termos'
+  | 'oferta'
   | 'redacao'
   | 'cloudflare'
   | 'article';
@@ -23,6 +24,7 @@ const NAV_ITEMS: { id: AppView; label: string }[] = [
   { id: 'cortes', label: 'Cortes' },
   { id: 'receitas', label: 'Receitas' },
   { id: 'dicas', label: 'Dicas' },
+  { id: 'oferta', label: 'Guia R$ 9,90' },
 ];
 
 export function Header({ activeView, onNavigate }: HeaderProps) {
