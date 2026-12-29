@@ -1,11 +1,7 @@
 import { useEffect, useState } from 'react';
-import { ArrowLeft, Check, Copy, Download, Trash2 } from 'lucide-react';
+import { ArrowLeft, Check, Copy } from 'lucide-react';
 import { CATEGORY_LABELS, type Article } from '../types/blog.ts';
-import {
-  copyToClipboard,
-  formatDatePtBr,
-  triggerTextDownload,
-} from '../utils/format.ts';
+import { copyToClipboard, formatDatePtBr } from '../utils/format.ts';
 import { ArticleImage } from './ArticleImage.tsx';
 import { SignatureMark } from './SignatureMark.tsx';
 
@@ -14,7 +10,7 @@ interface ArticleReaderProps {
   relatedArticles: Article[];
   onBack: () => void;
   onOpenArticle: (slug: string) => void;
-  onDeleteArticle: (slug: string) => Promise<void>;
+  onDeleteArticle?: (slug: string) => Promise<void>;
 }
 
 export function ArticleReader({
@@ -22,21 +18,16 @@ export function ArticleReader({
   relatedArticles,
   onBack,
   onOpenArticle,
-  onDeleteArticle,
 }: ArticleReaderProps) {
   const [scrollProgress, setScrollProgress] = useState(0);
   const [activeChapterId, setActiveChapterId] = useState<string>(
     article.chapters[0]?.id ?? ''
   );
   const [copiedMd, setCopiedMd] = useState(false);
-  const [downloadingMd, setDownloadingMd] = useState(false);
-  const [confirmDelete, setConfirmDelete] = useState(false);
-  const [deleting, setDeleting] = useState(false);
   const [feedback, setFeedback] = useState<string | null>(null);
 
   useEffect(() => {
     setActiveChapterId(article.chapters[0]?.id ?? '');
-    setConfirmDelete(false);
     setFeedback(null);
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, [article.slug, article.chapters]);
@@ -69,48 +60,6 @@ export function ArticleReader({
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, [article.chapters]);
-
-  const fetchMarkdown = async (): Promise<string | null> => {
-    const res = await fetch(`/api/articles/${encodeURIComponent(article.slug)}/markdown`);
-    if (!res.ok) {
-      setFeedback('Não foi possível exportar o arquivo Markdown.');
-      return null;
-    }
-    return await res.text();
-  };
-
-  const handleDownloadMarkdown = async () => {
-    setDownloadingMd(true);
-    setFeedback(null);
-    try {
-      const md = await fetchMarkdown();
-      if (md) {
-        triggerTextDownload(`${article.slug}.md`, md);
-        setFeedback('Arquivo Markdown pronto para src/content/insights/.');
-      }
-    } finally {
-      setDownloadingMd(false);
-    }
-  };
-
-  const handleCopyMarkdown = async () => {
-    setFeedback(null);
-    const md = await fetchMarkdown();
-    if (md && (await copyToClipboard(md))) {
-      setCopiedMd(true);
-      setFeedback('Markdown copiado para a área de transferência.');
-      window.setTimeout(() => setCopiedMd(false), 2200);
-    }
-  };
-
-  const handleDelete = async () => {
-    setDeleting(true);
-    try {
-      await onDeleteArticle(article.slug);
-    } finally {
-      setDeleting(false);
-    }
-  };
 
   const specRows: { label: string; value: string }[] = [
     article.specs.cut ? { label: 'Corte', value: article.specs.cut } : null,
@@ -154,12 +103,6 @@ export function ArticleReader({
             <span>{formatDatePtBr(article.publishedAt)}</span>
             <span aria-hidden="true">·</span>
             <span className="tabular-nums">{article.readTime} de leitura</span>
-            {article.source === 'auto' && (
-              <>
-                <span aria-hidden="true">·</span>
-                <span className="text-[#FB923C]">Publicação automática</span>
-              </>
-            )}
           </div>
 
           <h1 className="mt-5 max-w-4xl font-display text-3xl font-medium leading-[1.12] tracking-tight text-white sm:text-5xl">
@@ -182,17 +125,14 @@ export function ArticleReader({
             <div className="flex flex-wrap items-center gap-3">
               <button
                 type="button"
-                onClick={handleDownloadMarkdown}
-                disabled={downloadingMd}
-                className="inline-flex cursor-pointer items-center gap-2 whitespace-nowrap shrink-0 rounded-sm bg-[#C2410C] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#EA580C] disabled:opacity-60"
-              >
-                <Download className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>{downloadingMd ? 'Exportando…' : 'Baixar Markdown'}</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={handleCopyMarkdown}
+                onClick={async () => {
+                  const ok = await copyToClipboard(window.location.href);
+                  if (ok) {
+                    setCopiedMd(true);
+                    setFeedback('Link do artigo copiado.');
+                    window.setTimeout(() => setCopiedMd(false), 2200);
+                  }
+                }}
                 className="inline-flex cursor-pointer items-center gap-2 whitespace-nowrap shrink-0 rounded-sm border border-[#383838] bg-[#141414] px-4 py-2 text-xs font-medium text-white transition-colors hover:border-[#F97316]"
               >
                 {copiedMd ? (
@@ -200,38 +140,8 @@ export function ArticleReader({
                 ) : (
                   <Copy className="h-3.5 w-3.5" aria-hidden="true" />
                 )}
-                <span>{copiedMd ? 'Copiado' : 'Copiar Frontmatter'}</span>
+                <span>{copiedMd ? 'Link copiado' : 'Copiar link'}</span>
               </button>
-
-              {!confirmDelete ? (
-                <button
-                  type="button"
-                  onClick={() => setConfirmDelete(true)}
-                  className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap shrink-0 px-2.5 py-2 text-xs font-medium text-[#A8A29E] transition-colors hover:text-[#FB923C]"
-                  aria-label="Excluir artigo"
-                >
-                  <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Excluir</span>
-                </button>
-              ) : (
-                <div className="flex items-center gap-2 text-xs">
-                  <button
-                    type="button"
-                    disabled={deleting}
-                    onClick={handleDelete}
-                    className="cursor-pointer rounded-sm bg-[#C2410C] px-3 py-2 font-medium text-white hover:bg-[#EA580C]"
-                  >
-                    {deleting ? 'Excluindo…' : 'Confirmar'}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setConfirmDelete(false)}
-                    className="cursor-pointer px-2 py-2 text-[#D6D3D1] hover:text-white"
-                  >
-                    Cancelar
-                  </button>
-                </div>
-              )}
             </div>
           </div>
 

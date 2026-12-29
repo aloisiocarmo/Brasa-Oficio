@@ -171,7 +171,7 @@ export default function App() {
                         className="animate-ink-rise mt-6 max-w-md text-base leading-relaxed text-[#D6D3D1]"
                         style={{ animationDelay: '120ms' }}
                       >
-                        Guias práticos sobre anatomia de carnes, receitas de parrilla e técnica de fogo — com publicações automáticas a cada 12 horas direto na Cloudflare.
+                        Guias práticos sobre anatomia de carnes, receitas de parrilla e técnica de fogo para elevar cada encontro ao redor da grelha.
                       </p>
                     </div>
 
@@ -191,10 +191,10 @@ export default function App() {
 
                         <button
                           type="button"
-                          onClick={() => handleNavigate('redacao')}
+                          onClick={() => handleNavigate('cortes')}
                           className="nav-link-underline cursor-pointer whitespace-nowrap shrink-0 text-sm font-medium text-white hover:text-[#FB923C]"
                         >
-                          Redação Automática
+                          Explorar cortes
                         </button>
                       </div>
 
@@ -272,12 +272,6 @@ export default function App() {
                       <span>{formatDatePtBr(article.publishedAt)}</span>
                       <span aria-hidden="true">·</span>
                       <span className="tabular-nums">{article.readTime}</span>
-                      {article.source === 'auto' && (
-                        <>
-                          <span aria-hidden="true">·</span>
-                          <span className="text-[#FB923C]">Auto</span>
-                        </>
-                      )}
                     </div>
                     <h3 className="mt-2 font-display text-xl font-medium leading-snug text-white transition-colors group-hover:text-[#FB923C]">
                       {article.title}
@@ -324,12 +318,6 @@ export default function App() {
                             <span className="font-mono tabular-nums">{article.catalogCode}</span>
                             <span aria-hidden="true">·</span>
                             <span className="text-[#FB923C]">{CATEGORY_LABELS[article.category]}</span>
-                            {article.source === 'auto' && (
-                              <>
-                                <span aria-hidden="true">·</span>
-                                <span className="text-[#FB923C]">Publicação automática</span>
-                              </>
-                            )}
                           </div>
                           <h3 className="mt-1 font-display text-lg font-medium text-white transition-colors group-hover:text-[#FB923C]">
                             {article.title}
@@ -350,14 +338,13 @@ export default function App() {
                       Sobre o Caderno
                     </p>
                     <h3 className="mt-3 font-display text-2xl font-medium leading-snug text-white">
-                      Publicação autônoma, memória de brasa e deploy contínuo.
+                      Respeito ao fogo, ao corte e ao tempo da mesa.
                     </h3>
                     <p className="mt-4 text-sm leading-relaxed text-[#D6D3D1]">
-                      O Brasa &amp; Ofício combina redação automática a cada 12 horas com a velocidade global da Cloudflare via GitHub Actions.
+                      O Brasa &amp; Ofício reúne estudos objetivos sobre marmoreio, selagem, pontos internos, acompanhamentos clássicos e preparo consciente de carvão e lenha.
                     </p>
                     <p className="mt-3 text-sm leading-relaxed text-[#D6D3D1]">
-                      Cada artigo pode ser baixado em Markdown com frontmatter YAML pronto para a coleção do tema{' '}
-                      <span className="font-mono text-xs text-[#FB923C]">agnilem/fidus-astro</span>.
+                      Novas leituras são catalogadas continuamente para servir como consulta prática antes de acender a churrasqueira.
                     </p>
                   </div>
 
@@ -372,10 +359,10 @@ export default function App() {
 
                     <button
                       type="button"
-                      onClick={() => handleNavigate('cloudflare')}
+                      onClick={() => handleNavigate('receitas')}
                       className="mt-6 inline-flex cursor-pointer items-center gap-2 text-sm font-medium text-[#FB923C] transition-colors hover:text-[#FDBA74]"
                     >
-                      <span>Configurar GitHub + Cloudflare</span>
+                      <span>Explorar receitas de brasa</span>
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </button>
                   </div>

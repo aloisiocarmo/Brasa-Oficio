@@ -12,8 +12,6 @@ const NAV_ITEMS: { id: AppView; label: string }[] = [
   { id: 'cortes', label: 'Cortes' },
   { id: 'receitas', label: 'Receitas' },
   { id: 'dicas', label: 'Dicas' },
-  { id: 'redacao', label: 'Redação' },
-  { id: 'cloudflare', label: 'Cloudflare' },
 ];
 
 export function Header({ activeView, onNavigate }: HeaderProps) {
@@ -59,14 +57,20 @@ export function Header({ activeView, onNavigate }: HeaderProps) {
           })}
         </nav>
 
-        {/* Zone 3: 1 primary action */}
+        {/* Zone 3: 1 reader-friendly primary action */}
         <div className="flex items-center gap-3 shrink-0">
           <button
             type="button"
-            onClick={() => handleSelect('redacao')}
+            onClick={() => {
+              const input = document.getElementById('newsletter-email');
+              if (input) {
+                input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                window.setTimeout(() => input.focus(), 350);
+              }
+            }}
             className="hidden sm:inline-flex cursor-pointer items-center justify-center whitespace-nowrap shrink-0 rounded-sm bg-[#C2410C] px-4 py-2 text-xs font-medium tracking-wide text-white transition-colors hover:bg-[#EA580C]"
           >
-            Gerar Artigo
+            Assinar
           </button>
 
           <button

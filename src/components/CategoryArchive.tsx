@@ -137,12 +137,6 @@ export function CategoryArchive({
                 <span>{formatDatePtBr(article.publishedAt)}</span>
                 <span aria-hidden="true">·</span>
                 <span>{article.specs.difficulty}</span>
-                {article.source === 'auto' && (
-                  <>
-                    <span aria-hidden="true">·</span>
-                    <span className="text-[#FB923C]">Auto</span>
-                  </>
-                )}
               </div>
               <h2 className="mt-2 font-display text-xl font-medium leading-snug text-white transition-colors group-hover:text-[#FB923C]">
                 {article.title}

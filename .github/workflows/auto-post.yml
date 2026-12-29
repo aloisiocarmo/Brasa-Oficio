@@ -55,7 +55,7 @@ jobs:
       - name: Salvar no repositorio e acionar Cloudflare
         run: |
           git config user.name "redacao-brasa-oficio"
-          git config user.email "bot@brasa-oficio.local"
+          git config user.email "redacao@churrascobrasaeoficio.online"
           git add src/data/autoArticles.json src/content/insights/
           if git diff --cached --quiet; then
             echo "Nenhuma alteracao nova."

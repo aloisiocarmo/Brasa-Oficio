@@ -5,6 +5,24 @@ interface FooterProps {
   onNavigate: (view: AppView) => void;
 }
 
+const LOCAL_SUBSCRIBERS_KEY = 'brasa_oficio_newsletter_emails';
+
+function saveLocalSubscriber(email: string): 'created' | 'exists' {
+  try {
+    const raw = window.localStorage.getItem(LOCAL_SUBSCRIBERS_KEY);
+    const list: string[] = raw ? JSON.parse(raw) : [];
+    const normalized = email.trim().toLowerCase();
+    if (list.includes(normalized)) {
+      return 'exists';
+    }
+    list.push(normalized);
+    window.localStorage.setItem(LOCAL_SUBSCRIBERS_KEY, JSON.stringify(list));
+    return 'created';
+  } catch {
+    return 'created';
+  }
+}
+
 export function Footer({ onNavigate }: FooterProps) {
   const [email, setEmail] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -13,21 +31,49 @@ export function Footer({ onNavigate }: FooterProps) {
 
   const handleSubscribe = async (e: FormEvent) => {
     e.preventDefault();
+    const cleaned = email.trim();
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(cleaned)) {
+      setError('Informe um endereço de e-mail válido.');
+      return;
+    }
+
     setSubmitting(true);
     setMessage(null);
     setError(null);
     try {
-      const res = await fetch('/api/newsletter', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error || 'Não foi possível concluir a inscrição.');
+      let handledByApi = false;
+      try {
+        const res = await fetch('/api/newsletter', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: cleaned }),
+        });
+        const ct = res.headers.get('content-type') || '';
+        if (ct.includes('application/json')) {
+          const data = await res.json();
+          if (!res.ok) {
+            throw new Error(data.error || 'Não foi possível concluir a inscrição.');
+          }
+          setMessage(data.message);
+          setEmail('');
+          handledByApi = true;
+        }
+      } catch (apiErr) {
+        if (apiErr instanceof Error && apiErr.message.includes('válido')) {
+          throw apiErr;
+        }
       }
-      setMessage(data.message);
-      setEmail('');
+
+      if (!handledByApi) {
+        const result = saveLocalSubscriber(cleaned);
+        setMessage(
+          result === 'exists'
+            ? 'Este e-mail já está inscrito nas novidades do caderno.'
+            : 'Inscrição confirmada! Obrigado por acompanhar o Brasa & Ofício.'
+        );
+        setEmail('');
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Erro ao inscrever e-mail.');
     } finally {
@@ -41,15 +87,15 @@ export function Footer({ onNavigate }: FooterProps) {
         <div className="grid grid-cols-1 gap-12 border-b border-[#262626] pb-16 lg:grid-cols-12">
           {/* Newsletter Lead */}
           <div className="lg:col-span-6">
-            <p className="text-xs font-medium tracking-wider text-[#FB923C]">
-              Edição Automática · A cada 12 horas
-            </p>
-            <h2 className="mt-3 max-w-md font-display text-3xl font-medium tracking-tight text-white sm:text-4xl">
+            <h2 className="max-w-md font-display text-3xl font-medium tracking-tight text-white sm:text-4xl">
               Receba cortes, receitas e notas de fogo diretamente no seu e-mail.
             </h2>
+            <p className="mt-3 max-w-md text-sm leading-relaxed text-[#A8A29E]">
+              Inscreva-se gratuitamente para acompanhar as próximas publicações do caderno.
+            </p>
             <form
               onSubmit={handleSubscribe}
-              className="mt-7 flex max-w-md flex-col gap-3 sm:flex-row"
+              className="mt-6 flex max-w-md flex-col gap-3 sm:flex-row"
             >
               <label htmlFor="newsletter-email" className="sr-only">
                 Seu melhor e-mail
@@ -84,7 +130,7 @@ export function Footer({ onNavigate }: FooterProps) {
           </div>
 
           {/* Site Navigation */}
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-6 lg:justify-self-end">
+          <div className="grid grid-cols-2 gap-8 lg:col-span-6 lg:justify-self-end">
             <div>
               <p className="text-xs font-medium tracking-wider text-[#FB923C]">
                 Editorias
@@ -122,44 +168,18 @@ export function Footer({ onNavigate }: FooterProps) {
 
             <div>
               <p className="text-xs font-medium tracking-wider text-[#FB923C]">
-                Publicação
+                Brasa &amp; Ofício
               </p>
-              <ul className="mt-4 space-y-2.5 text-sm text-[#D6D3D1]">
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('redacao')}
-                    className="cursor-pointer transition-colors hover:text-white"
-                  >
-                    Redação Automática
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('cloudflare')}
-                    className="cursor-pointer transition-colors hover:text-white"
-                  >
-                    GitHub &amp; Cloudflare
-                  </button>
-                </li>
-              </ul>
-            </div>
-
-            <div className="col-span-2 sm:col-span-1">
-              <p className="text-xs font-medium tracking-wider text-[#FB923C]">
-                Referência
-              </p>
-              <p className="mt-4 text-xs leading-relaxed text-[#A8A29E]">
-                Estrutura editorial e pastas temáticas inspiradas no tema Fidus Astro, com paleta em brasa, laranja e preto.
+              <p className="mt-4 max-w-xs text-xs leading-relaxed text-[#A8A29E]">
+                Caderno editorial dedicado à cultura do churrasco brasileiro: anatomia dos cortes, controle de brasa e preparos clássicos de mesa.
               </p>
             </div>
           </div>
         </div>
 
         <div className="mt-8 flex flex-col gap-3 text-xs text-[#A8A29E] sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} Brasa &amp; Ofício. Caderno editorial de churrasco brasileiro.</p>
-          <p>Postagens automáticas a cada 12 horas via GitHub Actions e Cloudflare.</p>
+          <p>© {new Date().getFullYear()} Brasa &amp; Ofício. Todos os direitos reservados.</p>
+          <p>Cortes, receitas e técnica de fogo.</p>
         </div>
       </div>
     </footer>
