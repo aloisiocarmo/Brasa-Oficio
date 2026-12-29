@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import {
   CATEGORY_LABELS,
@@ -83,6 +83,7 @@ export default function App() {
   const [selectedSlug, setSelectedSlug] = useState<string | null>(initialRoute.slug);
   const [previousView, setPreviousView] = useState<AppView>('home');
   const [loadError, setLoadError] = useState<string | null>(null);
+  const lastTrackedPath = useRef<string | null>(null);
 
   const fetchData = useCallback(async () => {
     try {
@@ -146,8 +147,29 @@ export default function App() {
       document.title = titles[view];
     }
     const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    const currentPath = viewToPath(view, selectedSlug);
+    const fullUrl = `https://churrascobrasaeoficio.online${currentPath}`;
     if (canonical) {
-      canonical.href = `https://churrascobrasaeoficio.online${viewToPath(view, selectedSlug)}`;
+      canonical.href = fullUrl;
+    }
+
+    if (lastTrackedPath.current === null) {
+      lastTrackedPath.current = currentPath;
+      return;
+    }
+    if (lastTrackedPath.current === currentPath) {
+      return;
+    }
+    lastTrackedPath.current = currentPath;
+    const win = window as Window & {
+      gtag?: (...args: unknown[]) => void;
+    };
+    if (typeof win.gtag === 'function') {
+      win.gtag('event', 'page_view', {
+        page_path: currentPath,
+        page_location: window.location.href,
+        page_title: document.title,
+      });
     }
   }, [view, selectedSlug, articles]);
 

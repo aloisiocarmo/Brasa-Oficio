@@ -341,6 +341,9 @@ export function PrivacyPolicyPage({ onBack }: NavPageProps) {
         <p>
           Assim como outros portais na internet, nossa infraestrutura de hospedagem (Cloudflare) pode registrar dados técnicos padrão de navegação — como endereço IP anonimizado, tipo de navegador, páginas visitadas, horário de acesso e país de origem — exclusivamente para segurança, prevenção contra abusos e melhoria de desempenho.
         </p>
+        <p>
+          Também utilizamos o <strong className="font-medium text-white">Google Analytics</strong> para compreender, de forma agregada e estatística, quais artigos e páginas são mais acessados pelos leitores. O Google Analytics pode usar cookies próprios para mensurar sessões e origem de tráfego, sem identificar pessoalmente o visitante.
+        </p>
       </section>
 
       <section className="space-y-3">
