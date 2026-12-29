@@ -21,8 +21,37 @@ import { AutomationStudio } from './components/AutomationStudio.tsx';
 import { CloudflareKitView } from './components/CloudflareKitView.tsx';
 import { Footer } from './components/Footer.tsx';
 import { SignatureMark } from './components/SignatureMark.tsx';
+import {
+  AboutPage,
+  ContactPage,
+  PrivacyPolicyPage,
+  TermsPage,
+} from './components/InstitutionalPages.tsx';
 import { SEED_ARTICLES } from './data/seedArticles.ts';
 import autoArticlesJson from './data/autoArticles.json';
+
+function parseLocationRoute(): { view: AppView; slug: string | null } {
+  const rawPath = window.location.pathname.replace(/\/+$/, '') || '/';
+  if (rawPath === '/') return { view: 'home', slug: null };
+  if (rawPath === '/cortes') return { view: 'cortes', slug: null };
+  if (rawPath === '/receitas') return { view: 'receitas', slug: null };
+  if (rawPath === '/dicas') return { view: 'dicas', slug: null };
+  if (rawPath === '/sobre') return { view: 'sobre', slug: null };
+  if (rawPath === '/contato') return { view: 'contato', slug: null };
+  if (rawPath === '/privacidade') return { view: 'privacidade', slug: null };
+  if (rawPath === '/termos') return { view: 'termos', slug: null };
+  if (rawPath.startsWith('/artigo/')) {
+    const slug = decodeURIComponent(rawPath.slice('/artigo/'.length));
+    if (slug) return { view: 'article', slug };
+  }
+  return { view: 'home', slug: null };
+}
+
+function viewToPath(view: AppView, slug?: string | null): string {
+  if (view === 'article' && slug) return `/artigo/${encodeURIComponent(slug)}`;
+  if (view === 'home') return '/';
+  return `/${view}`;
+}
 
 const STATIC_ARTICLES: Article[] = [
   ...(autoArticlesJson as Article[]),
@@ -45,10 +74,11 @@ const EMPTY_AUTOMATION: AutomationState = {
 };
 
 export default function App() {
+  const initialRoute = parseLocationRoute();
   const [articles, setArticles] = useState<Article[]>(STATIC_ARTICLES);
   const [automation, setAutomation] = useState<AutomationState>(EMPTY_AUTOMATION);
-  const [view, setView] = useState<AppView>('home');
-  const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
+  const [view, setView] = useState<AppView>(initialRoute.view);
+  const [selectedSlug, setSelectedSlug] = useState<string | null>(initialRoute.slug);
   const [previousView, setPreviousView] = useState<AppView>('home');
   const [loadError, setLoadError] = useState<string | null>(null);
 
@@ -83,6 +113,42 @@ export default function App() {
   }, [fetchData]);
 
   useEffect(() => {
+    const onPopState = () => {
+      const next = parseLocationRoute();
+      setView(next.view);
+      setSelectedSlug(next.slug);
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  useEffect(() => {
+    const titles: Record<AppView, string> = {
+      home: 'Brasa & Ofício — Blog de Churrasco, Cortes e Receitas',
+      cortes: 'Cortes de Carne — Brasa & Ofício',
+      receitas: 'Receitas de Brasa — Brasa & Ofício',
+      dicas: 'Dicas & Técnicas — Brasa & Ofício',
+      sobre: 'Sobre — Brasa & Ofício',
+      contato: 'Contato — Brasa & Ofício',
+      privacidade: 'Política de Privacidade — Brasa & Ofício',
+      termos: 'Termos de Uso — Brasa & Ofício',
+      redacao: 'Redação — Brasa & Ofício',
+      cloudflare: 'Publicação — Brasa & Ofício',
+      article: 'Brasa & Ofício',
+    };
+    if (view === 'article' && selectedSlug) {
+      const art = articles.find((a) => a.slug === selectedSlug);
+      document.title = art ? `${art.title} — Brasa & Ofício` : titles.home;
+    } else {
+      document.title = titles[view];
+    }
+    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonical) {
+      canonical.href = `https://churrascobrasaeoficio.online${viewToPath(view, selectedSlug)}`;
+    }
+  }, [view, selectedSlug, articles]);
+
+  useEffect(() => {
     if (!automation.config.enabled) {
       return;
     }
@@ -94,6 +160,10 @@ export default function App() {
     if (nextView !== 'article') {
       setPreviousView(nextView);
       setSelectedSlug(null);
+      const nextPath = viewToPath(nextView);
+      if (window.location.pathname !== nextPath) {
+        window.history.pushState({}, '', nextPath);
+      }
     }
     setView(nextView);
     window.scrollTo({ top: 0, behavior: 'auto' });
@@ -105,6 +175,10 @@ export default function App() {
     }
     setSelectedSlug(slug);
     setView('article');
+    const nextPath = viewToPath('article', slug);
+    if (window.location.pathname !== nextPath) {
+      window.history.pushState({}, '', nextPath);
+    }
   };
 
   const handleBrowseCategory = (category: ArticleCategory) => {
@@ -392,6 +466,21 @@ export default function App() {
         )}
 
         {view === 'cloudflare' && <CloudflareKitView />}
+
+        {view === 'sobre' && (
+          <AboutPage
+            onBack={() => handleNavigate('home')}
+            onNavigate={handleNavigate}
+          />
+        )}
+
+        {view === 'contato' && <ContactPage onBack={() => handleNavigate('home')} />}
+
+        {view === 'privacidade' && (
+          <PrivacyPolicyPage onBack={() => handleNavigate('home')} />
+        )}
+
+        {view === 'termos' && <TermsPage onBack={() => handleNavigate('home')} />}
 
         {view === 'article' && activeArticle && (
           <ArticleReader

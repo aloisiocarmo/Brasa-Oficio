@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://churrascobrasaeoficio.online/sitemap.xml

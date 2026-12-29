@@ -130,56 +130,133 @@ export function Footer({ onNavigate }: FooterProps) {
           </div>
 
           {/* Site Navigation */}
-          <div className="grid grid-cols-2 gap-8 lg:col-span-6 lg:justify-self-end">
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-6 lg:justify-self-end">
             <div>
               <p className="text-xs font-medium tracking-wider text-[#FB923C]">
                 Editorias
               </p>
               <ul className="mt-4 space-y-2.5 text-sm text-[#D6D3D1]">
                 <li>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('cortes')}
-                    className="cursor-pointer transition-colors hover:text-white"
+                  <a
+                    href="/cortes"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('cortes');
+                    }}
+                    className="transition-colors hover:text-white"
                   >
                     Cortes de Carne
-                  </button>
+                  </a>
                 </li>
                 <li>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('receitas')}
-                    className="cursor-pointer transition-colors hover:text-white"
+                  <a
+                    href="/receitas"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('receitas');
+                    }}
+                    className="transition-colors hover:text-white"
                   >
                     Receitas de Brasa
-                  </button>
+                  </a>
                 </li>
                 <li>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('dicas')}
-                    className="cursor-pointer transition-colors hover:text-white"
+                  <a
+                    href="/dicas"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('dicas');
+                    }}
+                    className="transition-colors hover:text-white"
                   >
                     Dicas &amp; Técnicas
-                  </button>
+                  </a>
                 </li>
               </ul>
             </div>
 
             <div>
               <p className="text-xs font-medium tracking-wider text-[#FB923C]">
-                Brasa &amp; Ofício
+                Institucional
               </p>
-              <p className="mt-4 max-w-xs text-xs leading-relaxed text-[#A8A29E]">
-                Caderno editorial dedicado à cultura do churrasco brasileiro: anatomia dos cortes, controle de brasa e preparos clássicos de mesa.
+              <ul className="mt-4 space-y-2.5 text-sm text-[#D6D3D1]">
+                <li>
+                  <a
+                    href="/sobre"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('sobre');
+                    }}
+                    className="transition-colors hover:text-white"
+                  >
+                    Sobre
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/contato"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('contato');
+                    }}
+                    className="transition-colors hover:text-white"
+                  >
+                    Contato
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/privacidade"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('privacidade');
+                    }}
+                    className="transition-colors hover:text-white"
+                  >
+                    Política de Privacidade
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/termos"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('termos');
+                    }}
+                    className="transition-colors hover:text-white"
+                  >
+                    Termos de Uso
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div className="col-span-2 sm:col-span-1">
+              <p className="text-xs font-medium tracking-wider text-[#FB923C]">
+                Contato
               </p>
+              <p className="mt-4 text-xs leading-relaxed text-[#A8A29E]">
+                Caderno editorial dedicado ao churrasco brasileiro.
+              </p>
+              <a
+                href="mailto:carmoaloisio@gmail.com"
+                className="mt-3 block text-xs font-medium text-[#D6D3D1] transition-colors hover:text-[#FB923C]"
+              >
+                carmoaloisio@gmail.com
+              </a>
             </div>
           </div>
         </div>
 
         <div className="mt-8 flex flex-col gap-3 text-xs text-[#A8A29E] sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Brasa &amp; Ofício. Todos os direitos reservados.</p>
-          <p>Cortes, receitas e técnica de fogo.</p>
+          <p>
+            <a href="/sitemap.xml" className="transition-colors hover:text-white">
+              Sitemap
+            </a>
+            {' · '}
+            churrascobrasaeoficio.online
+          </p>
         </div>
       </div>
     </footer>

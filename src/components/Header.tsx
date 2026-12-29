@@ -1,7 +1,18 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 
-export type AppView = 'home' | 'cortes' | 'receitas' | 'dicas' | 'redacao' | 'cloudflare' | 'article';
+export type AppView =
+  | 'home'
+  | 'cortes'
+  | 'receitas'
+  | 'dicas'
+  | 'sobre'
+  | 'contato'
+  | 'privacidade'
+  | 'termos'
+  | 'redacao'
+  | 'cloudflare'
+  | 'article';
 
 interface HeaderProps {
   activeView: AppView;

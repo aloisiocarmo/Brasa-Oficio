@@ -250,6 +250,13 @@ async function main() {
   fs.mkdirSync(INSIGHTS_DIR, { recursive: true });
   fs.writeFileSync(path.join(INSIGHTS_DIR, `${slug}.md`), toAstroMarkdown(article), 'utf8');
 
+  try {
+    const { generateSitemap } = await import('./generate-sitemap.mjs');
+    generateSitemap();
+  } catch (sitemapErr) {
+    console.warn('Aviso ao atualizar sitemap.xml:', sitemapErr);
+  }
+
   console.log(`Publicado: ${article.title} (${slug})`);
 }
 
